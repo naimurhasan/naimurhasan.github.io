@@ -62,7 +62,10 @@ layout: default
 {% if page.mermaid %}
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  function initMermaid() {
+  async function initMermaid() {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const textColor = isDark ? '#EDE9E1' : '#1A1A1A';
     const bgColor = isDark ? '#121110' : '#FAF9F7';
@@ -76,6 +79,7 @@ layout: default
         useMaxWidth: true,
         htmlLabels: true,
         curve: 'basis',
+        padding: 16,
         nodeSpacing: 25,
         rankSpacing: 35
       },

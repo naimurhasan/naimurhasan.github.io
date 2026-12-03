@@ -960,7 +960,8 @@ a.tag:hover { color: var(--accent); border-color: var(--accent); }
   stroke: var(--rule) !important;
 }
 
-.mermaid-wrapper .edgePath .path {
+.mermaid-wrapper .edgePath .path,
+.mermaid-wrapper .flowchart-link {
   stroke: var(--ink-soft) !important;
   stroke-width: 1.8px !important;
 }

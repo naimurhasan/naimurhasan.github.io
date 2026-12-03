@@ -127,18 +127,18 @@ Web scraping changes fast. One week your script runs smoothly, and the next week
 > - **Want deep guides?** Read the [Zyte](https://www.zyte.com/blog/), [Apify](https://blog.apify.com/), and [ScrapingBee](https://www.scrapingbee.com/blog/) blogs.
 
 ```mermaid
-flowchart TD
-  Goal["How do you want to connect?"] --> Help["Live Chat & Help"]
+flowchart LR
+  Goal["How do you want<br/>to connect?"] --> Help["Live Chat & Help"]
   Goal --> Video["Video Tutorials"]
   Goal --> Read["Blogs & Events"]
   Help --> Scrapy{"Using Scrapy?"}
-  Scrapy -- "Yes" --> ScrapyHub["Scrapy Discord / r/scrapy / GitHub"]
-  Scrapy -- "No / Proxies" --> Chat["Extract Data Discord / Oxylabs / Proxyway"]
+  Scrapy -- "Yes" --> ScrapyHub["Scrapy Discord<br/>r/scrapy / GitHub"]
+  Scrapy -- "No / Proxies" --> Chat["Extract Data Discord<br/>Oxylabs / Proxyway"]
   Video --> Code{"Do you code?"}
-  Code -- "Yes" --> DevYT["Apify YouTube / The Web Scraping Guy"]
-  Code -- "No (Visual)" --> NoCodeYT["Webharvy / ScrapeStorm"]
-  Read --> Blogs["Zyte, Apify & ScrapingBee Blogs"]
-  Read --> Events["Extract Summit & OxyCon 2026"]
+  Code -- "Yes" --> DevYT["Apify YouTube<br/>The Web Scraping Guy"]
+  Code -- "No (Visual)" --> NoCodeYT["WebHarvy<br/>ScrapeStorm"]
+  Read --> Blogs["Zyte, Apify &<br/>ScrapingBee Blogs"]
+  Read --> Events["Extract Summit &<br/>OxyCon 2026"]
 ```
 
 <div class="kpi-strip">

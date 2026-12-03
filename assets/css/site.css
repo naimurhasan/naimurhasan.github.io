@@ -933,13 +933,16 @@ a.tag:hover { color: var(--accent); border-color: var(--accent); }
 .mermaid svg text,
 .mermaid text,
 .mermaid-wrapper .label,
+.mermaid-wrapper .label div,
+.mermaid-wrapper .label span,
+.mermaid-wrapper .nodeLabel,
+.mermaid-wrapper .nodeLabel p,
+.mermaid-wrapper .cluster-label,
+.mermaid-wrapper .cluster-label span,
 .mermaid-wrapper .node text,
 .mermaid-wrapper .actor text {
   fill: var(--ink) !important;
   color: var(--ink) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
   text-shadow: none !important;
 }
 
@@ -952,18 +955,24 @@ a.tag:hover { color: var(--accent); border-color: var(--accent); }
   stroke-width: 1.8px !important;
 }
 
+.mermaid-wrapper .cluster rect {
+  fill: var(--paper-sunk) !important;
+  stroke: var(--rule) !important;
+}
+
 .mermaid-wrapper .edgePath .path {
   stroke: var(--ink-soft) !important;
   stroke-width: 1.8px !important;
 }
 
-.mermaid-wrapper .edgeLabel {
+.mermaid-wrapper .edgeLabel,
+.mermaid-wrapper .edgeLabel span,
+.mermaid-wrapper .edgeLabel div,
+.mermaid-wrapper .edgeLabel p,
+.mermaid-wrapper .labelBkg {
   background-color: var(--paper-sunk) !important;
   color: var(--ink) !important;
   fill: var(--ink) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
 /* Actors / Lifeline headers */

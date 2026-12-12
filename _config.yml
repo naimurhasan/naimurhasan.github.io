@@ -203,7 +203,7 @@ author:
 
                      I specialize in **App Development**, **Web Scraping**, **Automation**, **Data Engineering**, 
                      and **Full Stack Development** using modern technologies and frameworks.
-  avatar           : "https://i.ibb.co.com/PzZ69Vx4/naimur-hasan-using-laptop.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+  avatar           : "/assets/images/profile-portrait.png" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio              : "Software Engineer | App Development & Web Scraping"
   location         : "Dhaka, Bangladesh"
   email            : "naimurhasanrwd@gmail.com"

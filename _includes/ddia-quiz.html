@@ -1,0 +1,170 @@
+<!-- Reading Progress Bar -->
+<div class="ddia-progress-track" aria-hidden="true">
+  <div class="ddia-progress-fill" id="ddiaProgressFill"></div>
+</div>
+
+<!-- 3-Question Mini-Quiz -->
+<div class="ddia-quiz-wrap" id="ddiaQuiz">
+  <div class="ddia-quiz-head">
+    <span class="ddia-quiz-badge">Final Boss</span>
+    <h4>Spot the Architecture Bug (3 Quick Questions)</h4>
+    <span class="ddia-quiz-score" id="ddiaQuizScore">Score: 0 / 3</span>
+  </div>
+
+  <div class="ddia-q" data-answer="b">
+    <p><strong>1.</strong> A user on shaky 4G taps "Pay $50" twice and gets charged $100. Which lesson fixes this?</p>
+    <div class="ddia-opts">
+      <button type="button" data-opt="a">Add a CDN in front</button>
+      <button type="button" data-opt="b">Idempotency-Key header</button>
+      <button type="button" data-opt="c">Switch B-Tree to LSM-Tree</button>
+    </div>
+    <div class="ddia-fb"></div>
+  </div>
+
+  <div class="ddia-q" data-answer="c">
+    <p><strong>2.</strong> Two bank database nodes lose network contact (Partition). You must never show a wrong balance. Which mode?</p>
+    <div class="ddia-opts">
+      <button type="button" data-opt="a">AP (Serve stale reads)</button>
+      <button type="button" data-opt="b">CA (Ignore the partition)</button>
+      <button type="button" data-opt="c">CP (Reject writes/reads on isolated node)</button>
+    </div>
+    <div class="ddia-fb"></div>
+  </div>
+
+  <div class="ddia-q" data-answer="a">
+    <p><strong>3.</strong> Your IoT app ingests 200,000 sensor writes/sec nonstop. Which storage engine handles raw write speed best?</p>
+    <div class="ddia-opts">
+      <button type="button" data-opt="a">LSM-Tree (Append-only MemTable)</button>
+      <button type="button" data-opt="b">In-place B-Tree with 6 indexes</button>
+      <button type="button" data-opt="c">Sticky sessions in RAM</button>
+    </div>
+    <div class="ddia-fb"></div>
+  </div>
+</div>
+
+<style>
+.ddia-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 9999;
+  pointer-events: none;
+}
+.ddia-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 80ms linear;
+}
+.ddia-quiz-wrap {
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 1.5rem 0;
+}
+.ddia-quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.ddia-quiz-head h4 { margin: 0; font-size: 0.96rem; color: var(--ink); flex: 1; }
+.ddia-quiz-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--paper);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.ddia-quiz-score {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.ddia-q { margin-bottom: 14px; }
+.ddia-q:last-child { margin-bottom: 0; }
+.ddia-q p { margin: 0 0 8px; font-size: 0.88rem; }
+.ddia-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ddia-opts button {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.ddia-opts button:hover:not(:disabled) { border-color: var(--accent); }
+.ddia-opts button.correct {
+  background: var(--good);
+  color: #fff;
+  border-color: var(--good);
+}
+.ddia-opts button.wrong {
+  background: var(--heart);
+  color: #fff;
+  border-color: var(--heart);
+}
+.ddia-fb {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+</style>
+
+<script>
+(function() {
+  const fill = document.getElementById("ddiaProgressFill");
+  if (fill) {
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      fill.style.width = pct.toFixed(1) + "%";
+    }, { passive: true });
+  }
+
+  const quiz = document.getElementById("ddiaQuiz");
+  if (!quiz) return;
+  const scoreEl = document.getElementById("ddiaQuizScore");
+  let score = 0;
+
+  quiz.querySelectorAll(".ddia-q").forEach(q => {
+    const ans = q.dataset.answer;
+    const fb = q.querySelector(".ddia-fb");
+    const btns = q.querySelectorAll("button");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (q.dataset.done) return;
+        q.dataset.done = "1";
+        btns.forEach(b => b.disabled = true);
+        if (btn.dataset.opt === ans) {
+          btn.classList.add("correct");
+          score++;
+          fb.textContent = "✓ Nailed it!";
+          fb.style.color = "var(--good)";
+        } else {
+          btn.classList.add("wrong");
+          q.querySelector(`button[data-opt="${ans}"]`).classList.add("correct");
+          fb.textContent = "× Close! Highlighted the right fix in green.";
+          fb.style.color = "var(--heart)";
+        }
+        scoreEl.textContent = `Score: ${score} / 3`;
+      });
+    });
+  });
+})();
+</script>

@@ -1,0 +1,370 @@
+<div class="cap-sim-wrap" id="capSimulator">
+  <div class="cap-sim-head">
+    <div class="cap-sim-title">
+      <span class="cap-badge">Interactive Lab</span>
+      <h4>Two Cashiers, One Walkie-Talkie (CAP Theorem)</h4>
+    </div>
+    <div class="cap-tabs" role="tablist">
+      <button class="cap-tab active" data-mode="healthy" type="button">Healthy Link</button>
+      <button class="cap-tab" data-mode="cp" type="button">Snap Link: CP (Bank)</button>
+      <button class="cap-tab" data-mode="ap" type="button">Snap Link: AP (Feed)</button>
+    </div>
+  </div>
+
+  <div class="cap-toolbar">
+    <div class="cap-actions">
+      <button class="cap-btn cap-btn-primary" id="capAutoBtn" type="button">▶ Run Story Demo</button>
+      <button class="cap-btn" id="capWriteBtn" type="button">1. Write $80 &rarr; Node A</button>
+      <button class="cap-btn" id="capReadBtn" type="button">2. Read &larr; Node B</button>
+      <button class="cap-btn" id="capResetBtn" type="button">Reset</button>
+    </div>
+    <div class="cap-metrics">
+      <div class="cap-metric">
+        <span class="cm-lbl">Node A</span>
+        <span class="cm-val" id="capValA">$50</span>
+      </div>
+      <div class="cap-metric">
+        <span class="cm-lbl">Node B</span>
+        <span class="cm-val" id="capValB">$50</span>
+      </div>
+      <div class="cap-metric">
+        <span class="cm-lbl">Result</span>
+        <span class="cm-val" id="capResult">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cap-stage">
+    <svg id="capSvg" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive CAP Theorem Simulator">
+      <!-- Background Grid -->
+      <defs>
+        <pattern id="capGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--rule)" stroke-width="0.5" opacity="0.45"/>
+        </pattern>
+      </defs>
+      <rect width="640" height="250" fill="url(#capGrid)" rx="6"/>
+
+      <!-- Client Left & Right -->
+      <rect x="26" y="176" width="144" height="44" rx="6" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.2"/>
+      <text x="98" y="196" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11" font-weight="600">Writer Client</text>
+      <text x="98" y="211" text-anchor="middle" fill="var(--ink-faint)" font-family="var(--mono)" font-size="9.5">Updates balance &rarr; $80</text>
+
+      <rect x="470" y="176" width="144" height="44" rx="6" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.2"/>
+      <text x="542" y="196" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11" font-weight="600">Reader Client</text>
+      <text x="542" y="211" text-anchor="middle" fill="var(--ink-faint)" font-family="var(--mono)" font-size="9.5">Asks Node B for balance</text>
+
+      <!-- Node A & Node B -->
+      <rect id="capBoxA" x="34" y="34" width="128" height="72" rx="8" fill="var(--paper-sunk)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="98" y="57" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="700">Node A (Cashier 1)</text>
+      <text id="capSvgValA" x="98" y="83" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="16" font-weight="700">$50</text>
+
+      <rect id="capBoxB" x="478" y="34" width="128" height="72" rx="8" fill="var(--paper-sunk)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="542" y="57" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="700">Node B (Cashier 2)</text>
+      <text id="capSvgValB" x="542" y="83" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="16" font-weight="700">$50</text>
+
+      <!-- Sync Link (Walkie-Talkie) -->
+      <line id="capSyncLine" x1="162" y1="70" x2="478" y2="70" stroke="var(--good)" stroke-width="2.5"/>
+      <g id="capPartitionBadge" opacity="0">
+        <rect x="242" y="51" width="156" height="36" rx="18" fill="var(--paper)" stroke="var(--heart)" stroke-width="1.8"/>
+        <text x="320" y="73" text-anchor="middle" fill="var(--heart)" font-family="var(--mono)" font-size="11" font-weight="700">⚡ PARTITION (P)</text>
+      </g>
+      <text id="capLinkLabel" x="320" y="38" text-anchor="middle" fill="var(--good)" font-family="var(--mono)" font-size="10.5" font-weight="600">Walkie-Talkie Online (Syncs in 5ms)</text>
+
+      <!-- Vertical Request Wires -->
+      <line x1="98" y1="176" x2="98" y2="106" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="542" y1="176" x2="542" y2="106" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- Animated Packet Dot -->
+      <g id="capPacket" opacity="0">
+        <circle r="7" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+        <text id="capPacketLbl" y="-12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="10" font-weight="700"></text>
+      </g>
+    </svg>
+    <div class="cap-story-log" id="capStoryLog">
+      <strong>Story:</strong> Two cashiers share one notebook over a walkie-talkie. Click <em>Run Story Demo</em> or test Write &rarr; Read manually.
+    </div>
+  </div>
+</div>
+
+<style>
+.cap-sim-wrap {
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 1.5rem 0;
+}
+.cap-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cap-sim-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cap-sim-title h4 { margin: 0; font-size: 0.98rem; color: var(--ink); }
+.cap-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: var(--paper);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.cap-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.cap-tab {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.cap-tab.active {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.cap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.cap-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cap-btn {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.cap-btn:hover { border-color: var(--accent); }
+.cap-btn-primary {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.cap-metrics { display: flex; gap: 10px; flex-wrap: wrap; }
+.cap-metric {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 4px 9px;
+  display: flex;
+  flex-direction: column;
+}
+.cm-lbl {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.cm-val {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cap-stage svg { width: 100%; height: auto; display: block; }
+.cap-story-log {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+</style>
+
+<script>
+(function() {
+  const wrap = document.getElementById("capSimulator");
+  if (!wrap) return;
+
+  const tabs = wrap.querySelectorAll(".cap-tab");
+  const autoBtn = document.getElementById("capAutoBtn");
+  const writeBtn = document.getElementById("capWriteBtn");
+  const readBtn = document.getElementById("capReadBtn");
+  const resetBtn = document.getElementById("capResetBtn");
+
+  const valAEl = document.getElementById("capValA");
+  const valBEl = document.getElementById("capValB");
+  const resEl = document.getElementById("capResult");
+  const svgValA = document.getElementById("capSvgValA");
+  const svgValB = document.getElementById("capSvgValB");
+  const boxB = document.getElementById("capBoxB");
+  const syncLine = document.getElementById("capSyncLine");
+  const partBadge = document.getElementById("capPartitionBadge");
+  const linkLabel = document.getElementById("capLinkLabel");
+  const packet = document.getElementById("capPacket");
+  const packetLbl = document.getElementById("capPacketLbl");
+  const packetCircle = packet.querySelector("circle");
+  const storyLog = document.getElementById("capStoryLog");
+
+  let mode = "healthy";
+  let valA = "$50";
+  let valB = "$50";
+  let busy = false;
+  let autoPlayed = false;
+
+  function setMode(newMode) {
+    mode = newMode;
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
+    resetState();
+  }
+
+  function resetState() {
+    valA = "$50";
+    valB = "$50";
+    valAEl.textContent = "$50";
+    valBEl.textContent = "$50";
+    svgValA.textContent = "$50";
+    svgValB.textContent = "$50";
+    packet.setAttribute("opacity", "0");
+
+    if (mode === "healthy") {
+      syncLine.setAttribute("stroke", "var(--good)");
+      syncLine.removeAttribute("stroke-dasharray");
+      partBadge.setAttribute("opacity", "0");
+      linkLabel.textContent = "Walkie-Talkie Online (Syncs in 5ms)";
+      linkLabel.setAttribute("fill", "var(--good)");
+      boxB.setAttribute("stroke", "var(--accent)");
+      svgValB.setAttribute("fill", "var(--accent)");
+      resEl.textContent = "C + A Healthy";
+      storyLog.innerHTML = "<strong>Healthy Network:</strong> Both cashiers hear each other clearly. Writes to A immediately sync to B.";
+    } else if (mode === "cp") {
+      syncLine.setAttribute("stroke", "var(--heart)");
+      syncLine.setAttribute("stroke-dasharray", "6,5");
+      partBadge.setAttribute("opacity", "1");
+      linkLabel.textContent = "Walkie-Talkie DEAD — CP Mode Locks Node B";
+      linkLabel.setAttribute("fill", "var(--heart)");
+      boxB.setAttribute("stroke", "var(--heart)");
+      svgValB.setAttribute("fill", "var(--heart)");
+      resEl.textContent = "CP: Strict";
+      storyLog.innerHTML = "<strong>CP Mode (Bank):</strong> Link snapped! Cashier B refuses to guess stale data and locks down to stay 100% consistent.";
+    } else {
+      syncLine.setAttribute("stroke", "var(--heart)");
+      syncLine.setAttribute("stroke-dasharray", "6,5");
+      partBadge.setAttribute("opacity", "1");
+      linkLabel.textContent = "Walkie-Talkie DEAD — AP Mode Keeps Node B Open";
+      linkLabel.setAttribute("fill", "var(--heart)");
+      boxB.setAttribute("stroke", "var(--accent)");
+      svgValB.setAttribute("fill", "var(--accent)");
+      resEl.textContent = "AP: Always On";
+      storyLog.innerHTML = "<strong>AP Mode (Social Feed):</strong> Link snapped! Cashier B stays open and serves its older $50 note rather than showing an error.";
+    }
+  }
+
+  function animateMove(x1, y1, x2, y2, color, label, duration) {
+    return new Promise(resolve => {
+      packetCircle.setAttribute("fill", color);
+      packetLbl.textContent = label;
+      packet.setAttribute("opacity", "1");
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const x = x1 + (x2 - x1) * ease;
+        const y = y1 + (y2 - y1) * ease;
+        packet.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+        if (p < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function runWrite() {
+    if (busy) return;
+    busy = true;
+    await animateMove(98, 176, 98, 106, "var(--accent)", "SET $80", 480);
+    valA = "$80";
+    valAEl.textContent = "$80";
+    svgValA.textContent = "$80";
+
+    if (mode === "healthy") {
+      await animateMove(162, 70, 478, 70, "var(--good)", "SYNC $80", 620);
+      valB = "$80";
+      valBEl.textContent = "$80";
+      svgValB.textContent = "$80";
+      resEl.textContent = "Synced ($80)";
+      storyLog.innerHTML = "<strong>Step 1 (Write):</strong> Cashier A wrote <code>$80</code> and synced it over the walkie-talkie to Cashier B.";
+    } else {
+      await animateMove(162, 70, 295, 70, "var(--heart)", "SYNC BLOCKED", 460);
+      resEl.textContent = mode === "cp" ? "A=$80, B=Locked" : "A=$80, B=$50";
+      storyLog.innerHTML = "<strong>Step 1 (Write):</strong> Cashier A wrote <code>$80</code>, but the sync packet hit the broken link! Cashier B still holds <code>$50</code>.";
+    }
+    packet.setAttribute("opacity", "0");
+    busy = false;
+  }
+
+  async function runRead() {
+    if (busy) return;
+    busy = true;
+    await animateMove(542, 176, 542, 106, "var(--accent)", "GET ?", 420);
+
+    if (mode === "cp") {
+      await animateMove(542, 106, 542, 176, "var(--heart)", "503 ERROR", 420);
+      valBEl.textContent = "🔒 503";
+      resEl.textContent = "Consistent (503)";
+      storyLog.innerHTML = "<strong>Step 2 (Read):</strong> Cashier B cannot reach A, so it returns <code>503 Unavailable</code>. Zero stale money shown!";
+    } else if (mode === "ap" && valA !== valB) {
+      await animateMove(542, 106, 542, 176, "var(--accent)", "200 ($50)", 420);
+      resEl.textContent = "200 OK (Stale $50)";
+      storyLog.innerHTML = "<strong>Step 2 (Read):</strong> Cashier B stays online and returns <code>200 OK ($50)</code>—stale until the link heals!";
+    } else {
+      await animateMove(542, 106, 542, 176, "var(--good)", `200 (${valB})`, 420);
+      resEl.textContent = `200 OK (${valB})`;
+      storyLog.innerHTML = `<strong>Step 2 (Read):</strong> Cashier B replies cleanly with <code>${valB}</code>.`;
+    }
+    packet.setAttribute("opacity", "0");
+    busy = false;
+  }
+
+  async function runAutoDemo() {
+    if (busy) return;
+    resetState();
+    await runWrite();
+    await new Promise(r => setTimeout(r, 350));
+    await runRead();
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => { if (!busy) setMode(t.dataset.mode); }));
+  writeBtn.addEventListener("click", runWrite);
+  readBtn.addEventListener("click", runRead);
+  resetBtn.addEventListener("click", () => { if (!busy) resetState(); });
+  autoBtn.addEventListener("click", runAutoDemo);
+
+  // Subtle auto-demo when scrolled into view once
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !autoPlayed) {
+        autoPlayed = true;
+        setMode("cp");
+        setTimeout(runAutoDemo, 300);
+      }
+    }, { threshold: 0.45 });
+    obs.observe(wrap);
+  } else {
+    setMode("healthy");
+  }
+})();
+</script>
